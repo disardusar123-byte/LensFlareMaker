@@ -1,5 +1,5 @@
 /* Offline copy: network first so updates from GitHub arrive, cache when there is no connection. */
-const CACHE = 'flareforge-v3';
+const CACHE = 'flareforge-v4';
 const FILES = ['./', 'index.html', 'styles.css', 'mp4-muxer.js', 'schema.js', 'anim.js', 'engine.js', 'presets.js', 'ofp.js', 'ofp-templates.js', 'ofp-export.js', 'export.js', 'picker.js', 'store.js', 'app.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => {

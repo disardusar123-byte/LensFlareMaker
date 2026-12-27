@@ -1,7 +1,7 @@
 {
   "name": "FlareForge",
   "short_name": "FlareForge",
-  "description": "Modular optical flare editor, created by President Fx",
+  "description": "Modular optical flare editor, created By President Fx",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

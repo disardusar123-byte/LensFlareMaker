@@ -994,7 +994,7 @@
     });
   }
   $('#about').onclick = () => modal((box, done) => {
-    box.append(h('h3', null, 'FlareForge'), h('p', null, 'Created by President Fx.'), h('p', null, 'A modular optical flare editor.'), h('button', { class: 'primary', onclick: () => done(null) }, 'Close'));
+    box.append(h('h3', null, 'FlareForge'), h('p', null, 'Created By President Fx.'), h('p', null, 'A modular optical flare editor.'), h('button', { class: 'primary', onclick: () => done(null) }, 'Close'));
   });
   const ask = (title, value) => modal((box, done) => {
     const inp = h('input', { type: 'text', value, maxlength: 80 });
