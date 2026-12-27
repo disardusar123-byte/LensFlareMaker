@@ -1,5 +1,7 @@
 # FlareForge
 
+**Created by President Fx.**
+
 A modular optical flare editor that runs in the browser (WebGL2). No build step, no server.
 
 ## Turn on the website
