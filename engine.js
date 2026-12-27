@@ -1083,4 +1083,6 @@ void main() {
 
   FF.Engine = Engine;
   FF.rgb = rgb;
+  FF.rng = rng;
+  FF.hueShiftColor = hueShiftColor;
 })();

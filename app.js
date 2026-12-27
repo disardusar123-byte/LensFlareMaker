@@ -1019,7 +1019,7 @@
     setPlaying(false);
     modal((box, done) => {
       const opt = (v, label) => h('option', { value: v }, label);
-      const kind = h('select', {}, opt('video', 'Video (MP4) for Alight Motion'), opt('png', 'PNG still, black background'), opt('alpha', 'PNG still, transparent'), opt('seq', 'PNG sequence (ZIP)'), opt('seqa', 'Transparent PNG sequence (ZIP)'), opt('json', 'Preset file (.json)'), opt('all', 'All my saved presets (.json)'));
+      const kind = h('select', {}, opt('video', 'Video (MP4) for Alight Motion'), opt('png', 'PNG still, black background'), opt('alpha', 'PNG still, transparent'), opt('seq', 'PNG sequence (ZIP)'), opt('seqa', 'Transparent PNG sequence (ZIP)'), opt('json', 'Preset file (.json)'), opt('ofp', 'Optical Flares preset (.ofp), experimental'), opt('all', 'All my saved presets (.json)'));
       const size = h('select', {}, [720, 1080, 1440, 2160].map((s) => opt(s, FF.exporter.frameSize(state.doc.frame, s).join(' × '))));
       size.value = FF.store.get('exportSize', 1080);
       const info = h('p', {});
@@ -1036,9 +1036,10 @@
           video: moving + ' In Alight Motion, add it above your footage and set the layer blending mode to Screen.',
           png: still + ' Use Screen blending in Alight Motion.', alpha: still + ' Has real transparency; Normal blending works.',
           seq: moving, seqa: moving + ' Large sizes need a lot of memory.',
-          json: 'Settings only, to import again later or share.', all: 'A backup of everything in your preset browser.',
+          json: 'Settings only, to import again later or share.',
+          ofp: `${still} An approximation for the Optical Flares plugin: it will not look identical, and animation is not saved. Alight Motion cannot open .ofp files.`, all: 'A backup of everything in your preset browser.',
         }[kind.value];
-        size.disabled = kind.value === 'json' || kind.value === 'all';
+        size.disabled = ['json', 'all', 'ofp'].includes(kind.value);
       };
       kind.onchange = () => { share.hidden = true; describe(); };
       go.onclick = async () => {
@@ -1054,6 +1055,11 @@
           const k = kind.value;
           let blob, file, note = '';
           if (k === 'json') { blob = new Blob([presetFile(state.doc)], { type: 'application/json' }); file = base + '.flare.json'; }
+          else if (k === 'ofp') {
+            const r = FF.ofp.write(state.doc, state.time);
+            blob = new Blob([r.data], { type: 'application/octet-stream' }); file = base + '.ofp';
+            note = ` ${r.count} objects. ${r.notes.join('. ')}.`;
+          }
           else if (k === 'all') { blob = new Blob([JSON.stringify({ app: 'FlareForge', presets: state.saved.map((r) => ({ folder: r.folder, preset: r.doc })) })], { type: 'application/json' }); file = 'flare-presets.json'; }
           else if (k === 'png' || k === 'alpha') { blob = await FF.exporter.png(state.doc, { time: state.time, width, height, transparent: k === 'alpha' }); file = base + (k === 'alpha' ? ' transparent' : '') + '.png'; }
           else if (k === 'seq' || k === 'seqa') { blob = await FF.exporter.sequence(state.doc, { width, height, transparent: k === 'seqa' }, job); file = base + ' frames.zip'; }

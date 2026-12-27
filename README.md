@@ -30,6 +30,16 @@ Alight Motion cannot edit the flare after export. Keep the `.flare.json` preset 
 - Per-element spin, pulse, flicker, drift and time offset.
 - Save your own presets (kept in this browser), and export them as `.json` to back them up.
 
+## Exporting .ofp files (experimental)
+
+**Export → Optical Flares preset (.ofp)** writes the current flare for the Optical Flares plugin. Alight Motion
+cannot open `.ofp` files.
+
+- It has been checked by reading the files back into FlareForge. It has **not** been tested in the real plugin.
+- It is an approximation. Each element becomes the closest Optical Flares object, so the look will differ.
+- Only the frame on screen is saved, without animation. Bloom, color grade, grain, background and light position
+  are not part of the file, and image elements and multiply or subtract layers are left out.
+
 ## Importing .ofp files
 
 **Import** accepts `.ofp` files, or a `.zip` of them, and keeps them in the preset browser on your device.
