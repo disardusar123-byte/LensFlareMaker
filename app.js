@@ -677,7 +677,7 @@
     path.forEach((p, i) => crumbs.append('▸', h('button', { onclick: () => { state.path = path.slice(0, i + 1); renderBrowser(); } }, p)));
 
     const all = [
-      ...FF.BUILTINS.map((b) => ({ name: b.name, folder: 'Built-in', builtin: true, doc: b.build, key: 'builtin:' + b.name })),
+      ...FF.BUILTINS.map((b) => ({ name: b.name, folder: b.folder || 'Built-in', builtin: true, doc: b.build, key: 'builtin:' + b.name })),
       ...state.saved.map((r) => ({ name: r.name, folder: r.folder, row: r, doc: () => r.doc, key: 'saved:' + r.id + ':' + JSON.stringify(r.doc).length })),
     ];
     const prefix = path.join('/');

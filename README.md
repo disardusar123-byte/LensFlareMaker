@@ -2,6 +2,9 @@
 
 **Created By President Fx.**
 
+82 built-in flares: 32 under Built-in, and 50 more in the folders Anamorphic, Starbursts, Sunlight, Rings and Bokeh,
+and Space and Energy.
+
 A modular optical flare editor that runs in the browser (WebGL2). No build step, no server.
 
 ## Turn on the website

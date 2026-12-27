@@ -1,6 +1,6 @@
 /* Offline copy: network first so updates from GitHub arrive, cache when there is no connection. */
-const CACHE = 'flareforge-v4';
-const FILES = ['./', 'index.html', 'styles.css', 'mp4-muxer.js', 'schema.js', 'anim.js', 'engine.js', 'presets.js', 'ofp.js', 'ofp-templates.js', 'ofp-export.js', 'export.js', 'picker.js', 'store.js', 'app.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'flareforge-v5';
+const FILES = ['./', 'index.html', 'styles.css', 'mp4-muxer.js', 'schema.js', 'anim.js', 'engine.js', 'presets.js', 'presets-extra.js', 'ofp.js', 'ofp-templates.js', 'ofp-export.js', 'export.js', 'picker.js', 'store.js', 'app.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith('flareforge-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
